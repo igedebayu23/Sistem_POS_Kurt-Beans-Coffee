@@ -1,3 +1,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.auth-input:autofill,
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus,
+.auth-input:-webkit-autofill:active {
+    -webkit-text-fill-color: #fff !important;
+    caret-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px rgb(255 255 255 / 5%) inset;
+    box-shadow: 0 0 0 1000px rgb(255 255 255 / 5%) inset;
+    transition: background-color 9999s ease-out 0s;
+}

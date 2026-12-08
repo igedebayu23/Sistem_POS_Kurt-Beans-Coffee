@@ -28,7 +28,7 @@
                     autofocus
                     autocomplete="username"
                     placeholder="owner@coffeeshop.com"
-                    class="w-full border-0 border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-white shadow-none placeholder:text-white/40 focus:border-amber-300 focus:ring-0"
+                    class="auth-input w-full border-0 border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-white shadow-none placeholder:text-white/40 focus:border-amber-300 focus:ring-0"
                 >
                 <x-input-error :messages="$errors->get('email')" class="mt-1.5 !text-red-200" />
             </div>
@@ -42,7 +42,7 @@
                     required
                     autocomplete="current-password"
                     placeholder="••••••••"
-                    class="w-full border-0 border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-white shadow-none placeholder:text-white/40 focus:border-amber-300 focus:ring-0"
+                    class="auth-input w-full border-0 border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-white shadow-none placeholder:text-white/40 focus:border-amber-300 focus:ring-0"
                 >
                 <x-input-error :messages="$errors->get('password')" class="mt-1.5 !text-red-200" />
                 <div class="mt-2 text-right">
