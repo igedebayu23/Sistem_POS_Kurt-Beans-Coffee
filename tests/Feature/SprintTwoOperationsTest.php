@@ -37,8 +37,22 @@ class SprintTwoOperationsTest extends TestCase
             ->assertRedirect(route('ingredients.index'));
 
         $this->assertSame('20.00', $ingredient->refresh()->min_stock);
-        $this->actingAs($owner)->get(route('dashboard'))->assertOk()->assertSee('Peringatan stok menipis');
-        $this->actingAs($owner)->get(route('ingredients.index'))->assertOk()->assertSee('Menipis');
+        Ingredient::create([
+            'name' => 'Sirup',
+            'unit' => 'ml',
+            'current_stock' => 0,
+            'min_stock' => 0,
+        ]);
+
+        $this->actingAs($owner)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Peringatan stok bahan baku')
+            ->assertSee('Biji Kopi: 20 gram (Menipis)')
+            ->assertSee('Sirup: 0 ml (Habis)');
+        $this->actingAs($owner)->get(route('ingredients.index'))
+            ->assertOk()
+            ->assertSee('Menipis')
+            ->assertSee('Habis');
     }
 
     public function test_stock_adjustment_reduces_stock_and_rejects_excess_quantity(): void
@@ -73,14 +87,40 @@ class SprintTwoOperationsTest extends TestCase
         $this->actingAs($owner)
             ->post(route('stock-adjustments.store'), [
                 'ingredient_id' => $ingredient->id,
-                'type' => 'opname',
+                'type' => 'sales_use',
+                'quantity' => 2,
+                'adjusted_at' => today()->toDateString(),
+                'notes' => 'Pemakaian untuk pesanan',
+            ])
+            ->assertRedirect(route('stock-adjustments.index'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('stock_adjustments', [
+            'ingredient_id' => $ingredient->id,
+            'type' => 'sales_use',
+            'quantity' => 2,
+            'notes' => 'Pemakaian untuk pesanan',
+        ]);
+        $this->assertEquals(35.5, (float) $ingredient->refresh()->current_stock);
+
+        $this->actingAs($owner)
+            ->post(route('stock-adjustments.store'), [
+                'ingredient_id' => $ingredient->id,
+                'type' => 'internal_use',
                 'quantity' => 40,
                 'adjusted_at' => today()->toDateString(),
             ])
             ->assertSessionHasErrors('quantity');
 
-        $this->assertSame(1, StockAdjustment::count());
-        $this->assertEquals(37.5, (float) $ingredient->refresh()->current_stock);
+        $this->assertSame(2, StockAdjustment::count());
+        $this->assertEquals(35.5, (float) $ingredient->refresh()->current_stock);
+
+        $this->actingAs($owner)->get(route('stock-adjustments.index'))
+            ->assertOk()
+            ->assertSee('Terbuang dan rusak')
+            ->assertSee('Dipakai untuk penjualan')
+            ->assertSee('Dipakai untuk internal')
+            ->assertDontSee('Opname');
     }
 
     public function test_dashboard_calculates_today_sales_items_and_purchases_only(): void

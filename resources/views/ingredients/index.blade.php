@@ -23,10 +23,10 @@
 
     @if ($lowStockIngredients->isNotEmpty())
     <section class="mb-5 rounded-lg border border-amber-300 bg-amber-50 px-5 py-4" role="alert">
-        <h2 class="font-bold text-amber-900">Peringatan stok menipis</h2>
+        <h2 class="font-bold text-amber-900">Peringatan stok bahan baku</h2>
         <ul class="mt-2 grid gap-x-6 gap-y-1 text-sm text-amber-900 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($lowStockIngredients as $ingredient)
-            <li>{{ $ingredient->name }}: {{ rtrim(rtrim(number_format((float) $ingredient->current_stock, 2, ',', '.'), '0'), ',') }} {{ $ingredient->unit }} (minimum {{ rtrim(rtrim(number_format((float) $ingredient->min_stock, 2, ',', '.'), '0'), ',') }})</li>
+            <li>{{ $ingredient->name }}: {{ rtrim(rtrim(number_format((float) $ingredient->current_stock, 2, ',', '.'), '0'), ',') }} {{ $ingredient->unit }} (minimum {{ rtrim(rtrim(number_format((float) $ingredient->min_stock, 2, ',', '.'), '0'), ',') }}; {{ (float) $ingredient->current_stock <= 0 ? 'Habis' : 'Menipis' }})</li>
             @endforeach
         </ul>
     </section>
@@ -67,11 +67,13 @@
                             {{ rtrim(rtrim(number_format((float) $ingredient->min_stock, 2, ',', '.'), '0'), ',') }} {{ $ingredient->unit }}
                         </td>
                         <td class="px-5 py-3.5 text-center">
-                            @if ((float) $ingredient->current_stock <= (float) $ingredient->min_stock)
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">Menipis</span>
-                                @else
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Aman</span>
-                                @endif
+                            @if ((float) $ingredient->current_stock <= 0)
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">Habis</span>
+                                @elseif ((float) $ingredient->current_stock <= (float) $ingredient->min_stock)
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Menipis</span>
+                                    @else
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Aman</span>
+                                    @endif
                         </td>
                         <td class="px-5 py-3.5 text-center text-xs text-stone-500">
                             {{ $ingredient->stock_ins_count }}x belanja

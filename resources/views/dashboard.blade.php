@@ -11,14 +11,14 @@
         <section class="rounded-lg border border-red-200 bg-red-50 px-5 py-4" role="alert">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 class="font-bold text-red-900">Peringatan stok menipis</h2>
-                    <p class="mt-1 text-sm text-red-800">{{ $lowStockIngredients->count() }} bahan baku berada pada atau di bawah batas minimum.</p>
+                    <h2 class="font-bold text-red-900">Peringatan stok bahan baku</h2>
+                    <p class="mt-1 text-sm text-red-800">{{ $lowStockIngredients->count() }} bahan baku menipis atau habis.</p>
                 </div>
                 <a href="{{ route('ingredients.index') }}" class="text-sm font-semibold text-red-900 underline">Lihat bahan baku</a>
             </div>
             <ul class="mt-3 grid gap-x-6 gap-y-1 text-sm text-red-900 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($lowStockIngredients as $ingredient)
-                <li>{{ $ingredient->name }}: {{ rtrim(rtrim(number_format((float) $ingredient->current_stock, 2, ',', '.'), '0'), ',') }} {{ $ingredient->unit }}</li>
+                <li>{{ $ingredient->name }}: {{ rtrim(rtrim(number_format((float) $ingredient->current_stock, 2, ',', '.'), '0'), ',') }} {{ $ingredient->unit }} ({{ (float) $ingredient->current_stock <= 0 ? 'Habis' : 'Menipis' }})</li>
                 @endforeach
             </ul>
         </section>

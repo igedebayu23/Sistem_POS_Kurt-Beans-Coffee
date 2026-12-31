@@ -20,7 +20,7 @@ class StockAdjustmentFactory extends Factory
     {
         return [
             'ingredient_id' => Ingredient::factory(),
-            'type' => fake()->randomElement(['waste', 'opname', 'internal_use']),
+            'type' => fake()->randomElement(['waste', 'sales_use', 'internal_use']),
             'quantity' => fake()->randomFloat(2, 0.01, 100),
             'notes' => fake()->optional()->sentence(),
             'adjusted_at' => today()->toDateString(),

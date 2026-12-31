@@ -28,7 +28,7 @@ class StockAdjustmentController extends Controller
     {
         $validated = $request->validate([
             'ingredient_id' => ['required', 'exists:ingredients,id'],
-            'type' => ['required', Rule::in(['waste', 'opname', 'internal_use'])],
+            'type' => ['required', Rule::in(['waste', 'sales_use', 'internal_use'])],
             'quantity' => ['required', 'numeric', 'gt:0', 'max:99999999.99'],
             'adjusted_at' => ['required', 'date'],
             'notes' => ['nullable', 'string', 'max:1000'],

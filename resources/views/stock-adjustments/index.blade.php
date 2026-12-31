@@ -2,7 +2,7 @@
   <x-slot name="header">
     <div>
       <h1 class="text-xl font-bold text-stone-900">Penyesuaian Stok</h1>
-      <p class="text-sm text-stone-500">Catat waste, penggunaan internal, atau koreksi stok fisik.</p>
+      <p class="text-sm text-stone-500">Catat bahan yang terbuang, dipakai untuk penjualan, atau dipakai untuk internal.</p>
     </div>
     <a href="{{ route('ingredients.index') }}" class="text-sm font-medium text-stone-600 hover:text-stone-900">Lihat bahan baku</a>
   </x-slot>
@@ -31,9 +31,9 @@
           <label for="type" class="mb-1 block text-sm font-medium text-stone-700">Jenis</label>
           <select id="type" name="type" required class="w-full rounded-lg border-stone-300 text-sm focus:border-amber-500 focus:ring-amber-500">
             <option value="">-- Pilih Jenis --</option>
-            <option value="waste" @selected(old('type')==='waste' )>Waste</option>
-            <option value="internal_use" @selected(old('type')==='internal_use' )>Penggunaan Internal</option>
-            <option value="opname" @selected(old('type')==='opname' )>Opname</option>
+            <option value="waste" @selected(old('type')==='waste' )>Terbuang dan rusak</option>
+            <option value="sales_use" @selected(old('type')==='sales_use' )>Dipakai untuk penjualan</option>
+            <option value="internal_use" @selected(old('type')==='internal_use' )>Dipakai untuk internal</option>
           </select>
           @error('type')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
         </div>
@@ -80,7 +80,7 @@
             <tr>
               <td class="whitespace-nowrap px-5 py-3.5 text-sm text-stone-700">{{ $adjustment->adjusted_at->format('d M Y') }}</td>
               <td class="px-5 py-3.5 text-sm font-semibold text-stone-900">{{ $adjustment->ingredient?->name ?? '-' }}</td>
-              <td class="px-5 py-3.5 text-sm text-stone-700">{{ ['waste' => 'Waste', 'internal_use' => 'Penggunaan Internal', 'opname' => 'Opname'][$adjustment->type] }}</td>
+              <td class="px-5 py-3.5 text-sm text-stone-700">{{ ['waste' => 'Terbuang dan rusak', 'sales_use' => 'Dipakai untuk penjualan', 'internal_use' => 'Dipakai untuk internal', 'opname' => 'Stok fisik kurang'][$adjustment->type] }}</td>
               <td class="whitespace-nowrap px-5 py-3.5 text-right text-sm font-semibold text-red-700">-{{ rtrim(rtrim(number_format((float) $adjustment->quantity, 2, ',', '.'), '0'), ',') }} {{ $adjustment->ingredient?->unit }}</td>
               <td class="px-5 py-3.5 text-sm text-stone-600">{{ $adjustment->notes ?: '—' }}</td>
             </tr>
