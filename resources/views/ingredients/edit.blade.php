@@ -23,10 +23,9 @@
                     value="{{ old('name', $ingredient->name) }}"
                     required
                     autofocus
-                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm"
-                >
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
                 @error('name')
-                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -39,8 +38,7 @@
                     list="unit-suggestions"
                     value="{{ old('unit', $ingredient->unit) }}"
                     required
-                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm"
-                >
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
                 <datalist id="unit-suggestions">
                     <option value="gram">
                     <option value="ml">
@@ -50,7 +48,7 @@
                     <option value="pack">
                 </datalist>
                 @error('unit')
-                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -64,10 +62,24 @@
                     min="0"
                     step="0.01"
                     required
-                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm"
-                >
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
                 @error('current_stock')
-                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="min_stock" class="block text-sm font-medium text-stone-700 mb-1">Batas Minimum Stok</label>
+                <input
+                    id="min_stock"
+                    type="number"
+                    name="min_stock"
+                    value="{{ old('min_stock', (float) $ingredient->min_stock) }}"
+                    min="0"
+                    step="0.01"
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
+                @error('min_stock')
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 

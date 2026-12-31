@@ -23,10 +23,9 @@
                     required
                     autofocus
                     placeholder="Contoh: Biji Kopi Arabika"
-                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm"
-                >
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
                 @error('name')
-                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -40,8 +39,7 @@
                     value="{{ old('unit') }}"
                     required
                     placeholder="gram / ml / pcs"
-                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm"
-                >
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
                 <datalist id="unit-suggestions">
                     <option value="gram">
                     <option value="ml">
@@ -52,7 +50,7 @@
                 </datalist>
                 <p class="mt-1 text-xs text-stone-500">Pilih atau ketik satuan seperti <code>gram</code>, <code>ml</code>, atau <code>pcs</code>.</p>
                 @error('unit')
-                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
@@ -65,11 +63,25 @@
                     value="{{ old('current_stock', 0) }}"
                     min="0"
                     step="0.01"
-                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm"
-                >
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
                 <p class="mt-1 text-xs text-stone-500">Default 0. Penambahan stok selanjutnya sebaiknya dicatat melalui menu Catatan Stok Masuk.</p>
                 @error('current_stock')
-                    <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="min_stock" class="block text-sm font-medium text-stone-700 mb-1">Batas Minimum Stok</label>
+                <input
+                    id="min_stock"
+                    type="number"
+                    name="min_stock"
+                    value="{{ old('min_stock', 0) }}"
+                    min="0"
+                    step="0.01"
+                    class="w-full rounded-lg border-stone-300 shadow-sm focus:border-amber-500 focus:ring-amber-500 text-sm">
+                @error('min_stock')
+                <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 

@@ -14,8 +14,11 @@ class IngredientController extends Controller
         $ingredients = Ingredient::withCount('stockIns')
             ->orderBy('name')
             ->get();
+        $lowStockIngredients = Ingredient::whereColumn('current_stock', '<=', 'min_stock')
+            ->orderBy('name')
+            ->get();
 
-        return view('ingredients.index', compact('ingredients'));
+        return view('ingredients.index', compact('ingredients', 'lowStockIngredients'));
     }
 
     public function create(): View
@@ -29,17 +32,21 @@ class IngredientController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'unit' => ['required', 'string', 'max:30'],
             'current_stock' => ['nullable', 'numeric', 'min:0', 'max:99999999.99'],
+            'min_stock' => ['nullable', 'numeric', 'min:0', 'max:99999999.99'],
         ], [
             'name.required' => 'Nama bahan baku wajib diisi.',
             'unit.required' => 'Satuan wajib diisi (contoh: gram, ml, pcs).',
             'current_stock.numeric' => 'Stok awal harus berupa angka.',
             'current_stock.min' => 'Stok awal tidak boleh negatif.',
+            'min_stock.numeric' => 'Batas minimum stok harus berupa angka.',
+            'min_stock.min' => 'Batas minimum stok tidak boleh negatif.',
         ]);
 
         Ingredient::create([
             'name' => trim($validated['name']),
             'unit' => trim($validated['unit']),
             'current_stock' => $validated['current_stock'] ?? 0,
+            'min_stock' => $validated['min_stock'] ?? 0,
         ]);
 
         return redirect()
@@ -58,18 +65,22 @@ class IngredientController extends Controller
             'name' => ['required', 'string', 'max:150'],
             'unit' => ['required', 'string', 'max:30'],
             'current_stock' => ['required', 'numeric', 'min:0', 'max:99999999.99'],
+            'min_stock' => ['nullable', 'numeric', 'min:0', 'max:99999999.99'],
         ], [
             'name.required' => 'Nama bahan baku wajib diisi.',
             'unit.required' => 'Satuan wajib diisi.',
             'current_stock.required' => 'Stok saat ini wajib diisi.',
             'current_stock.numeric' => 'Stok harus berupa angka.',
             'current_stock.min' => 'Stok tidak boleh negatif.',
+            'min_stock.numeric' => 'Batas minimum stok harus berupa angka.',
+            'min_stock.min' => 'Batas minimum stok tidak boleh negatif.',
         ]);
 
         $ingredient->update([
             'name' => trim($validated['name']),
             'unit' => trim($validated['unit']),
             'current_stock' => $validated['current_stock'],
+            'min_stock' => $validated['min_stock'] ?? 0,
         ]);
 
         return redirect()
